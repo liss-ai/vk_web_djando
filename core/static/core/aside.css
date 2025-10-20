@@ -1,0 +1,30 @@
+.aside {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+}
+
+.aside__tags,
+.aside__members {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aside__tags__subtitle,
+.aside__members__subtitle {
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.aside__members__list,
+.aside__tags__list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.aside__members__list {
+    flex-direction: column;
+}

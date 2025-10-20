@@ -1,0 +1,85 @@
+* {
+    box-sizing: border-box;
+}
+
+.main {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+}
+
+.q {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.q__title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.q__pagination {
+    display: flex;
+    gap: 8px;
+}
+
+.q__pagination__item {
+    padding: 8px;
+    background-color: lightgray;
+    border-radius: 30%;
+}
+
+.q__header {
+    margin-top: 0;
+}
+
+.q__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.q__image {
+    max-width: 70px;
+    height: fit-content;
+}
+
+.q__footer {
+    display: flex;
+    gap: 16px;
+}
+
+.q__tags {
+    display: flex;
+    gap: 8px;
+}
+
+
+.q__listing {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.q__content {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    border: 2px solid darkgray;
+}
+
+.q__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.q__aside input[type="number"] {
+    width: 100%;
+}

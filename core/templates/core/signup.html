@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang=en>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../static/core/signup.css">
+    <link rel="stylesheet" href="../../static/core/aside.css">
+    <link rel="stylesheet" href="../../static/core/header.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="h__wrapper">
+                <h2 class="h__logo">AskPupkin</h2>
+                <div class="h__search">
+                    <input type="text" class="h__search">
+                    <button class="h__ask">ASK!</button>
+                </div>
+            </div>
+            <div class="h__profile">
+                <img src="../../static/core/profile-photo.jpg" alt="pic" class="p__image">
+                <div class="p__user">
+                    <span class="p__username">Dr. Pepper</span>
+                    <div class="p__action">
+                        <a href="#">setting</a>
+                        <a href="#">logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <main class="main">
+        <section class="registration">
+            <h2 class="title">Registration</h2>
+            <form class="r__form">
+                <div class="error-message">This email address already registred!</div>
+                <div class="r__form__group">
+                    <label for="login">Login</label>
+                    <input type="text" name="login" placeholder="Input login...">
+                </div>
+
+                <div class="r__form__group">
+                    <label for="email">Email</label>
+                    <input type="text" name="email" placeholder="Input email...">
+                </div>
+
+                <div class="r__form__group">
+                    <label for="name">NickName</label>
+                    <input type="text" name="name" placeholder="Input name...">
+                </div>
+
+                <div class="r__form__group">
+                    <label for="password">Password</label>
+                    <input type="text" name="password" placeholder="Input password...">
+                </div>
+
+                <div class="r__form__group">
+                    <label for="password_2">Repeat password</label>
+                    <input type="text" name="password_2" placeholder="Repeat password...">
+                </div>
+
+                <div class="r__form__photo">
+                    <label for="avatar" class="avatar__label">Upload avatar</label>
+                    <input type="file" id="avatar" name="avatar" accept="image/*" class="avatar__input">
+                </div>                
+
+                <button type="submit">Register!</button>
+            </form>
+        </section>
+        <aside class="aside">
+            <br><br>
+            <div class="aside__tags">
+                <span class="aside__tags__subtitle">Popular Tags</span>
+                <div class="aside__tags__list">
+                    <a href="#">perl</a>
+                    <a href="#">python</a>
+                    <a href="#">perl</a>
+                    <a href="#">python</a>
+                    <a href="#">perl</a>
+                    <a href="#">python</a>
+                </div>
+            </div>
+            <div class="aside__members">
+                <span class="aside__members__subtitle">Best Members</span>
+                <div class="aside__members__list">
+                    <a href="#">Mr. Freeman</a>
+                    <a href="#">Dr. House</a>
+                    <a href="#">Bender</a>
+                    <a href="#">Queen Victoria</a>
+                </div>
+            </div>
+    </main>
+</body>
+
+</html>
