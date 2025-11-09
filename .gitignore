@@ -1,1 +1,4 @@
 venv/
+conf/
+idea/
+*.sqlite3

@@ -1,156 +1,44 @@
-<!DOCTYPE html>
-<html lang=en>
+{% extends 'core/base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../../static/core/index.css">
-    <link rel="stylesheet" href="../../static/core/aside.css">
-    <link rel="stylesheet" href="../../static/core/header.css">
-</head>
+{% load static %}
 
-<body class="root">
-    <div class="wrapper">
-        <header class="header">
-            <div class="h__wrapper">
-                <h2 class="h__logo">AskPupkin</h2>
-                <div class="h__search">
-                    <input type="text" class="h__search">
-                    <button class="h__ask">ASK!</button>
-                </div>
-            </div>
-            <div class="h__profile">
-                <img src="../../static/core/profile-photo.jpg" alt="pic" class="p__image">
-                <div class="p__user">
-                    <span class="p__username">Dr. Pepper</span>
-                    <div class="p__action">
-                        <a href="#">setting</a>
-                        <a href="#">logout</a>
-                    </div>
-                </div>
-            </div>
-        </header>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="q">
+    <div class="q__title">
+        <h2>New Questions</h2>
+        <a href="#">Hot Questions</a>
     </div>
-    <main class="main">
-        <section class="q">
-            <div class="q__title">
-                <h2>New Questions</h2>
-                <a href="#">Hot Questions</a>
+    <div class="q__listing">
+        {% for question in questions %}
+        <div class="q__content">
+            <div class="q__aside">
+                <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="q__image">
+                <input type="number" value="5">
             </div>
-            <div class="q__listing">
-                <div class="q__content">
-                    <div class="q__aside">
-                        <img src="../../static/core/profile-photo.jpg" alt="pic" class="q__image">
-                        <input type="number" value="5">
-                    </div>
-                    <div class="q__main">
-                        <h3 class="q__header"><a href="#">If tomatoes are a fruit, is ketchup a smoothie?</a></h3>
-                        <p class="q__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
-                            exercitationem error dolores nihil cumque unde iste eos! Maiores iste voluptatem quia
-                            tempore ullam accusantium est, provident odit?
-                        </p>
-                        <div class="q__footer">
-                            <a href="#" class="q__answers">answer (3)</a>
-                            <div class="q__tags">
-                                <span class="q__subtitle">Tags</span>
-                                <div class="q__tags__list">
-                                    <a href="#">bender</a>
-                                    <a href="#">black-jack</a>
-                                </div>
-                            </div>
-                        </div>
+            <div class="q__main">
+                <h3 class="q__header"><a href="#">{{ question.question_header }}</a></h3>
+                <p class="q__description">{{ question.question_description }}</p>
+                <div class="q__footer">
+                    <a href="#" class="q__answers">answer (3)</a>
+                    <div class="q__tags">
+                        <a href="#">bender</a>
+                        <a href="#">black-jack</a>
                     </div>
                 </div>
             </div>
-            <div class="q__listing">
-                <div class="q__content">
-                    <div class="q__aside">
-                        <img src="../../static/core/profile-photo.jpg" alt="pic" class="q__image">
-                        <input type="number" value="5">
-                    </div>
-                    <div class="q__main">
-                        <h3 class="q__header"><a href="#">Would you rather have a pet dragon or be a dragon?</a></h3>
-                        <p class="q__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
-                            exercitationem error dolores nihil cumque unde iste eos! Maiores iste voluptatem quia
-                            tempore ullam accusantium est, provident odit?
-                        </p>
-                        <div class="q__footer">
-                            <a href="#" class="q__answers">answer (3)</a>
-                            <div class="q__tags">
-                                <span class="q__subtitle">Tags</span>
-                                <div class="q__tags__list">
-                                    <a href="#">bender</a>
-                                    <a href="#">black-jack</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="q__listing">
-                <div class="q__content">
-                    <div class="q__aside">
-                        <img src="../../static/core/profile-photo.jpg" alt="pic" class="q__image">
-                        <input type="number" value="5">
-                    </div>
-                    <div class="q__main">
-                        <h3 class="q__header"><a href="#">If you were a ghost, would you be a friendly ghost or would
-                                you terrorize people for fun?</a></h3>
-                        <p class="q__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
-                            exercitationem error dolores nihil cumque unde iste eos! Maiores iste voluptatem quia
-                            tempore ullam accusantium est, provident odit?
-                        </p>
-                        <div class="q__footer">
-                            <a href="#" class="q__answers">answer (3)</a>
-                            <div class="q__tags">
-                                <span class="q__subtitle">Tags</span>
-                                <div class="q__tags__list">
-                                    <a href="#">bender</a>
-                                    <a href="#">black-jack</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="q__pagination">
-                <a href="#">previous</a>
-                <a href="#" class="q__pagination__item">1</a>
-                <a href="#" class="q__pagination__item">2</a>
-                <a href="#" class="q__pagination__item">3</a>
-                <a href="#" class="q__pagination__item">...</a>
-                <a href="#" class="q__pagination__item">10</a>
-                <a href="#">next</a>
-            </div>
-        </section>
-        <aside class="aside">
-            <br><br>
-            <div class="aside__tags">
-                <span class="aside__tags__subtitle">Popular Tags</span>
-                <div class="aside__tags__list">
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                </div>
-            </div>
-            <div class="aside__members">
-                <span class="aside__members__subtitle">Best Members</span>
-                <div class="aside__members__list">
-                    <a href="#">Mr. Freeman</a>
-                    <a href="#">Dr. House</a>
-                    <a href="#">Bender</a>
-                    <a href="#">Queen Victoria</a>
-                </div>
-            </div>
-        </aside>
-    </main>
-</body>
-
-</html>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="q__pagination">
+        {% for page_num in pages %}
+            <a href="?page={{ page_num }}" class="q__pagination__item {% if page_num == page %}q__pagination__item--active{% endif %}">
+                {{ page_num }}
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

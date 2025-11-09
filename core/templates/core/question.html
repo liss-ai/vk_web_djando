@@ -1,128 +1,74 @@
-<!DOCTYPE html>
-<html lang=en>
+{% extends 'core/base.html' %}
+{% load static %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../../static/core/question.css">
-    <link rel="stylesheet" href="../../static/core/aside.css">
-    <link rel="stylesheet" href="../../static/core/header.css">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/question.css' %}">
+{% endblock %}
 
-<body>
-    <div class="wrapper">
-        <header class="header">
-            <div class="h__wrapper">
-                <h2 class="h__logo">AskPupkin</h2>
-                <div class="h__search">
-                    <input type="text" class="h__search">
-                    <button class="h__ask">ASK!</button>
-                </div>
+{% block content %}
+<section class="answer_the_question">
+    <div class="q__listing">
+        <div class="q__content">
+            <div class="q__aside">
+                <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="q__image">
+                <input type="number" value="5">
             </div>
-            <div class="h__profile">
-                <img src="../../static/core/profile-photo.jpg" alt="pic" class="p__image">
-                <div class="p__user">
-                    <span class="p__username">Dr. Pepper</span>
-                    <div class="p__action">
-                        <a href="#">setting</a>
-                        <a href="#">logout</a>
+            <div class="q__main">
+                <h3 class="q__header"><a href="#">If tomatoes are a fruit, is ketchup a smoothie?</a></h3>
+                <p class="q__description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
+                    exercitationem error dolores nihil cumque unde iste eos! Maiores iste voluptatem quia
+                    tempore ullam accusantium est, provident odit?
+                </p>
+                <div class="q__footer">
+                    <div class="q__tags">
+                        <span class="q__subtitle">Tags</span>
+                        <div class="q__tags__list">
+                            <a href="#">bender</a>
+                            <a href="#">black-jack</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </header>
+        </div>
     </div>
-    <main class="main">
-        <section class="answer_the_question">
-            <div class="q__listing">
-                <div class="q__content">
-                    <div class="q__aside">
-                        <img src="../../static/core/profile-photo.jpg" alt="pic" class="q__image">
-                        <input type="number" value="5">
-                    </div>
-                    <div class="q__main">
-                        <h3 class="q__header"><a href="#">If tomatoes are a fruit, is ketchup a smoothie?</a></h3>
-                        <p class="q__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
-                            exercitationem error dolores nihil cumque unde iste eos! Maiores iste voluptatem quia
-                            tempore ullam accusantium est, provident odit?
-                        </p>
-                        <div class="q__footer">
-                            <div class="q__tags">
-                                <span class="q__subtitle">Tags</span>
-                                <div class="q__tags__list">
-                                    <a href="#">bender</a>
-                                    <a href="#">black-jack</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <div class="a__listing">
+        <div class="a__content">
+            <div class="a__aside">
+                <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="a__image">
+                <input type="number" value="5">
+            </div>
+            <div class="a__main">
+                <p class="a__description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
+                    exercitationem error dolores nihil cumaue unde iste eos! Maiores iste voluptatem quia
+                    tempore ullam accusantium est, provident odit?
+                </p>
+                <div class="a__check">
+                    <label>Correct</label>
+                    <input type="checkbox">
                 </div>
             </div>
-            <div class="a__listing">
-                <div class="a__content">
-                    <div class="a__aside">
-                        <img src="../../static/core/profile-photo.jpg" alt="pic" class="a__image">
-                        <input type="number" value="5">
-                    </div>
-                    <div class="a__main">
-                        <p class="a__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
-                            exercitationem error dolores nihil cumaue unde iste eos! Maiores iste voluptatem quia
-                            tempore ullam accusantium est, provident odit?
-                        </p>
-                        <div class="a__check">
-                            <label>Correct</label>
-                            <input type="checkbox">
-                        </div>
-                    </div>
+        </div>
+    </div>
+    <div class="a__listing">
+        <div class="a__content">
+            <div class="a__aside">
+                <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="a__image">
+                <input type="number" value="5">
+            </div>
+            <div class="a__main">
+                <p class="a__description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
+                    exercitationem error dolores nihil cumaue unde iste eos! Maiores iste voluptatem quia
+                    tempore ullam accusantium est, provident odit?
+                </p>
+                <div class="a__check">
+                    <label>Correct</label>
+                    <input type="checkbox">
                 </div>
             </div>
-            <div class="a__listing">
-                <div class="a__content">
-                    <div class="a__aside">
-                        <img src="../../static/core/profile-photo.jpg" alt="pic" class="a__image">
-                        <input type="number" value="5">
-                    </div>
-                    <div class="a__main">
-                        <p class="a__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab reiciendis architecto temporibus
-                            exercitationem error dolores nihil cumaue unde iste eos! Maiores iste voluptatem quia
-                            tempore ullam accusantium est, provident odit?
-                        </p>
-                        <div class="a__check">
-                            <label>Correct</label>
-                            <input type="checkbox">
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-        <aside class="aside">
-            <br><br>
-            <div class="aside__tags">
-                <span class="aside__tags__subtitle">Popular Tags</span>
-                <div class="aside__tags__list">
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                </div>
-            </div>
-            <div class="aside__members">
-                <span class="aside__members__subtitle">Best Members</span>
-                <div class="aside__members__list">
-                    <a href="#">Mr. Freeman</a>
-                    <a href="#">Dr. House</a>
-                    <a href="#">Bender</a>
-                    <a href="#">Queen Victoria</a>
-                </div>
-            </div>
-        </aside>
-    </main>
-</body>
-
-</html>
+        </div>
+    </div>
+</section>
+{% endblock %}
