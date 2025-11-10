@@ -1,11 +1,13 @@
 from django.urls import path
 
-from core.views import IndexView, ask, question, login, signup
+from core.views import IndexView, TagView, QuestionView, HotView, LoginView, SignupView, AskView
 
 urlpatterns = [
-    path('', IndexView.as_view()),
-    path('ask/', ask),
-    path('question/', question),
-    path('signup/', signup),
-    path('login/', login),
+    path('', IndexView.as_view(), name='index'), 
+    path('tag/<str:tag_name>/', TagView.as_view(), name='tag'),
+    path('hot/', HotView.as_view(), name='hot'),
+    path('ask/', AskView.as_view(), name='ask'),
+    path('question/<int:question_id>/', QuestionView.as_view(), name='question'),
+    path('signup/', SignupView.as_view(), name='signup'),
+    path('login/', LoginView.as_view(), name='login'),
 ]

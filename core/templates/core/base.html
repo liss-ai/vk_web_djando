@@ -26,8 +26,8 @@
                 <div class="p__user">
                     <span class="p__username">Dr. Pepper</span>
                     <div class="p__action">
-                        <a href="#">setting</a>
-                        <a href="#">logout</a>
+                        <a href="{% url 'login' %}">login</a>
+                        <a href="{% url 'signup' %}">signup</a>
                     </div>
                 </div>
             </div>
@@ -41,21 +41,17 @@
             <div class="aside__tags">
                 <span class="aside__tags__subtitle">Popular Tags</span>
                 <div class="aside__tags__list">
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
+                    {% for tag in popular_tags %}
+                        <a href="{% url 'tag' tag_name=tag %}">{{ tag }}</a>
+                    {% endfor %}
                 </div>
             </div>
             <div class="aside__members">
                 <span class="aside__members__subtitle">Best Members</span>
                 <div class="aside__members__list">
-                    <a href="#">Mr. Freeman</a>
-                    <a href="#">Dr. House</a>
-                    <a href="#">Bender</a>
-                    <a href="#">Queen Victoria</a>
+                    {% for member in best_members %}
+                        <a href="#">{{ member }}</a>
+                    {% endfor %}
                 </div>
             </div>
         </aside>

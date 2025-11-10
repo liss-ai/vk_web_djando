@@ -8,25 +8,39 @@
 
 {% block content %}
 <section class="q">
-    <div class="q__title">
-        <h2>New Questions</h2>
-        <a href="#">Hot Questions</a>
+    <div class="q__head">
+        <div class="q__title">
+            {% if is_tag_page %}
+                <h2>Questions tagged: {{ current_tag }}</h2>
+                <a href="{% url 'index' %}">New Questions</a>
+            {% elif is_hot_page %}
+                <h2>Hot Questions</h2>
+                <a href="{% url 'index' %}">New Questions</a>
+            {% else %}
+                <h2>New Questions</h2>
+                <a href="{% url 'hot' %}">Hot Questions</a>
+            {% endif %}
+        </div>
+        <div class="q__actions">
+            <a href="{% url 'ask' %}" class="q__btn">Ask Question</a>
+        </div>
     </div>
     <div class="q__listing">
         {% for question in questions %}
         <div class="q__content">
             <div class="q__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="q__image">
-                <input type="number" value="5">
+                <input type="number" value="{{ question.question_votes }}">
             </div>
             <div class="q__main">
-                <h3 class="q__header"><a href="#">{{ question.question_header }}</a></h3>
+                <h3 class="q__header"><a href="{% url 'question' question_id=question.id %}">{{ question.question_header }}</a></h3>
                 <p class="q__description">{{ question.question_description }}</p>
                 <div class="q__footer">
-                    <a href="#" class="q__answers">answer (3)</a>
+                    <a href="{% url 'question' question_id=question.id %}" class="q__answers">answer ({{ question.question_count_ans }})</a>
                     <div class="q__tags">
-                        <a href="#">bender</a>
-                        <a href="#">black-jack</a>
+                        {% for tag in question.question_tags %}
+                            <a href="{% url 'tag' tag_name=tag %}" class="tag-link">{{ tag }}</a>
+                        {% endfor %}
                     </div>
                 </div>
             </div>
@@ -35,7 +49,7 @@
     </div>
     <div class="q__pagination">
         {% for page_num in pages %}
-            <a href="?page={{ page_num }}" class="q__pagination__item {% if page_num == page %}q__pagination__item--active{% endif %}">
+            <a href="?page={{ page_num }}" class="q__pagination__item">
                 {{ page_num }}
             </a>
         {% endfor %}

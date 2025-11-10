@@ -1,20 +1,22 @@
 /* Стили только для контента вопросов */
 
-.q {
-    width: 70%;
+.q__head {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .q__title {
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 16px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .q__title h2 {
@@ -30,6 +32,39 @@
 
 .q__title a:hover {
     text-decoration: underline;
+}
+
+.q__actions {
+    display: flex;
+    align-items: center;
+}
+
+.q__btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #d0dae1 0%, #a5bccc 100%);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+}
+
+.q__btn:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.q__btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
 }
 
 .q__pagination {

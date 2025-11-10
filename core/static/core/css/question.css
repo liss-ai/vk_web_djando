@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
+    margin-top: 50px;
 }
 
 /* Карточка вопроса */
@@ -170,4 +171,29 @@
 
 .a__check input[type="checkbox"] {
     transform: scale(1.2);
+}
+
+.q__pagination {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.q__pagination__item {
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #d0dae1 0%, #a5bccc 100%);
+    color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.q__pagination__item:hover {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
 }
