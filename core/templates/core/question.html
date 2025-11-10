@@ -11,17 +11,17 @@
         <div class="q__content">
             <div class="q__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="q__image">
-                <input type="number" value="5">
+                <input type="number" value="{{ question.votes }}">
             </div>
             <div class="q__main">
-                <h3 class="q__header">{{ question.question_header }}</h3>  <!-- ← убрал лишнюю ссылку -->
-                <p class="q__description">{{ question.question_description }}</p>
+                <h3 class="q__header">{{ question.title }}</h3>
+                <p class="q__description">{{ question.content }}</p>
                 <div class="q__footer">
                     <div class="q__tags">
                         <span class="q__subtitle">Tags</span>
                         <div class="q__tags__list">
-                        {% for tag in question.question_tags %}
-                            <a href="{% url 'tag' tag_name=tag %}">{{ tag }}</a>  <!-- ← исправлено: было question.question_tags -->
+                        {% for tag in question.tags.all %}
+                            <a href="{% url 'tag' tag_name=tag.name %}">{{ tag.name }}</a>
                         {% endfor %}
                         </div>
                     </div>
@@ -30,28 +30,43 @@
         </div>
     </div>
     <div class="a__listing">
-        {% for answer in answers %}
+        {% for answer in objects %}
         <div class="a__content">
             <div class="a__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="a__image">
-                <input type="number" value="{{ answer.answer_votes }}">  <!-- ← исправлено: было votes -->
+                <input type="number" value="{{ answer.votes }}">
             </div>
             <div class="a__main">
-                <p class="a__description">{{ answer.answer_content }}</p>  <!-- ← исправлено: было content -->
+                <p class="a__description">{{ answer.content }}</p>
                 <div class="a__check">
                     <label>Correct</label>
-                    <input type="checkbox">
+                    <input type="checkbox" {% if answer.is_correct %}checked{% endif %}>
                 </div>
             </div>
         </div>
+        {% empty %}
+        <div class="a__content">
+            <p>No answers yet. Be the first to answer!</p>
+        </div>
         {% endfor %}
     </div>
+    
+    {% if show_pagination %}
     <div class="q__pagination">
+        {% if has_previous %}
+            <a href="?page={{ previous_page }}" class="q__pagination__item">← Previous</a>
+        {% endif %}
+
         {% for page_num in pages %}
-            <a href="?page={{ page_num }}" class="q__pagination__item">
+            <a href="?page={{ page_num }}" class="q__pagination__item {% if page_num == current_page %}active{% endif %}">
                 {{ page_num }}
             </a>
         {% endfor %}
+
+        {% if has_next %}
+            <a href="?page={{ next_page }}" class="q__pagination__item">Next →</a>
+        {% endif %}
     </div>
+    {% endif %}
 </section>
 {% endblock %}

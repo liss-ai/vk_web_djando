@@ -42,7 +42,7 @@
                 <span class="aside__tags__subtitle">Popular Tags</span>
                 <div class="aside__tags__list">
                     {% for tag in popular_tags %}
-                        <a href="{% url 'tag' tag_name=tag %}">{{ tag }}</a>
+                        <a href="{% url 'tag' tag_name=tag.name %}">{{ tag.name }}</a>
                     {% endfor %}
                 </div>
             </div>
@@ -50,7 +50,7 @@
                 <span class="aside__members__subtitle">Best Members</span>
                 <div class="aside__members__list">
                     {% for member in best_members %}
-                        <a href="#">{{ member }}</a>
+                        <a href="#">{{ member.username }}</a>
                     {% endfor %}
                 </div>
             </div>
