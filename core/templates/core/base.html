@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang=en>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="root">
+    <div class="wrapper">
+        <header class="header">
+            <div class="h__wrapper">
+                <h2 class="h__logo">AskPupkin</h2>
+                <div class="h__search">
+                    <input type="text" class="h__search">
+                    <button class="h__ask">ASK!</button>
+                </div>
+            </div>
+            <div class="h__profile">
+                <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="p__image">
+                <div class="p__user">
+                    <span class="p__username">Dr. Pepper</span>
+                    <div class="p__action">
+                        <a href="{% url 'login' %}">login</a>
+                        <a href="{% url 'signup' %}">signup</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <main class="main">
+        {% block content %}
+        {% endblock %}
+        <aside class="aside">
+            <br><br>
+            <div class="aside__tags">
+                <span class="aside__tags__subtitle">Popular Tags</span>
+                <div class="aside__tags__list">
+                    {% for tag in popular_tags %}
+                        <a href="{% url 'tag' tag_name=tag.name %}">{{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="aside__members">
+                <span class="aside__members__subtitle">Best Members</span>
+                <div class="aside__members__list">
+                    {% for member in best_members %}
+                        <a href="#">{{ member.username }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </aside>
+    </main>
+</body>
+
+</html>

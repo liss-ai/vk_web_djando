@@ -1,0 +1,177 @@
+/* Стили только для контента вопросов */
+
+.q__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.q__title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.q__title h2 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.q__title a {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.q__title a:hover {
+    text-decoration: underline;
+}
+
+.q__actions {
+    display: flex;
+    align-items: center;
+}
+
+.q__btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #d0dae1 0%, #a5bccc 100%);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+}
+
+.q__btn:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.q__btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+}
+
+.q__pagination {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.q__pagination__item {
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #d0dae1 0%, #a5bccc 100%);
+    color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.q__pagination__item:hover {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+.q__header a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-size: 1.2em;
+}
+
+.q__header a:hover {
+    color: #3498db;
+}
+
+.q__tags a {
+    background-color: #ecf0f1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #34495e;
+    font-size: 0.9em;
+}
+
+.q__tags a:hover {
+    background-color: #3498db;
+    color: white;
+}
+
+.q__content {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e1e8ed;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+}
+
+.q__content:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+.q__answers {
+    color: #2c3336;
+    font-weight: 600;
+    align-items: center;
+    gap: 6px;
+}
+
+.q__answers:hover {
+    color: #3498db;
+}
+
+.q__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    min-width: 90px;
+}
+
+.q__image {
+    width: 75px;
+    height: 75px;
+    border-radius: 16px;
+    border: 3px solid #bdc3c7;
+    object-fit: cover;
+    margin-top: 20px;
+}
+
+.q__aside input[type="number"] {
+    width: 60px;
+    padding: 8px;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.q__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

@@ -1,85 +1,32 @@
-<!DOCTYPE html>
-<html lang=en>
+{% extends 'core/base.html' %}
+{% load static %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../../static/core/ask.css">
-    <link rel="stylesheet" href="../../static/core/header.css">
-    <link rel="stylesheet" href="../../static/core/aside.css">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/ask.css' %}">
+{% endblock %}
 
-<body>
-    <div class="wrapper">
-        <header class="header">
-            <div class="h__wrapper">
-                <h2 class="h__logo">AskPupkin</h2>
-                <div class="h__search">
-                    <input type="text" class="h__search">
-                    <button class="h__ask">ASK!</button>
-                </div>
-            </div>
-            <div class="h__profile">
-                <img src="../../static/core/profile-photo.jpg" alt="pic" class="p__image">
-                <div class="p__user">
-                    <span class="p__username">Dr. Pepper</span>
-                    <div class="p__action">
-                        <a href="#">setting</a>
-                        <a href="#">logout</a>
-                    </div>
-                </div>
-            </div>
-        </header>
-    </div>
-    <main class="main">
-        <section class="question">
-            <h2 class="title">New Question</h2>
-            <form class="q__form">
-                <!-- Поле с ошибкой -->
-                <div class="q__form__group">
-                    <label for="title">Title</label>
-                    <input type="text" name="title" placeholder="Input title...">
-                    <div class="error-message">Title is required</div>
-                </div>
+{% block content %}
+<section class="question">
+    <h2 class="title">New Question</h2>
+    <form class="q__form">
+        <div class="q__form__group">
+            <label for="title">Title</label>
+            <input type="text" name="title" placeholder="Input title...">
+            <div class="error-message">Title is required</div>
+        </div>
 
-                <div class="q__form__group">
-                    <label for="text">Text</label>
-                    <textarea id="text" name="text" rows="6"
-                        placeholder="Describe your question in detail..."></textarea>
-                </div>
+        <div class="q__form__group">
+            <label for="text">Text</label>
+            <textarea id="text" name="text" rows="6"
+                placeholder="Describe your question in detail..."></textarea>
+        </div>
 
-                <div class="q__form__group">
-                    <label for="tags">Tags</label>
-                    <input type="text" name="tags">
-                </div>
+        <div class="q__form__group">
+            <label for="tags">Tags</label>
+            <input type="text" name="tags">
+        </div>
 
-                <button type="submit">ASK!</button>
-            </form>
-        </section>
-        <aside class="aside">
-            <br><br>
-            <div class="aside__tags">
-                <span class="aside__tags__subtitle">Popular Tags</span>
-                <div class="aside__tags__list">
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                    <a href="#">perl</a>
-                    <a href="#">python</a>
-                </div>
-            </div>
-            <div class="aside__members">
-                <span class="aside__members__subtitle">Best Members</span>
-                <div class="aside__members__list">
-                    <a href="#">Mr. Freeman</a>
-                    <a href="#">Dr. House</a>
-                    <a href="#">Bender</a>
-                    <a href="#">Queen Victoria</a>
-                </div>
-            </div>
-    </main>
-</body>
-
-</html>
+        <button type="submit">ASK!</button>
+    </form>
+</section>
+{% endblock %}

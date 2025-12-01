@@ -1,1 +1,8 @@
 venv/
+conf/
+idea/
+*.sqlite3
+pycache/
+*.pyc
+*.pyo
+*.pyd
