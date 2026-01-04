@@ -22,16 +22,37 @@
                 </div>
             </div>
             <div class="h__profile">
-                <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="p__image">
-                <div class="p__user">
-                    <span class="p__username">Dr. Pepper</span>
-                    <div class="p__action">
-                        <a href="{% url 'login' %}">login</a>
-                        <a href="{% url 'signup' %}">signup</a>
+                {% if user.is_authenticated %}
+                    <img src="{% if user.avatar %}{{ user.avatar.url }}{% else %}{% static 'core/images/profile-photo.jpg' %}{% endif %}" 
+                        alt="Profile" class="p__image">
+                    <div class="p__user">
+                        <span class="p__username">{{ user.username }}</span>
+                        <div class="p__action">
+                            <a href="{% url 'settings' %}">settings</a>
+                            <a href="{% url 'logout' %}">logout</a>
+                        </div>
                     </div>
-                </div>
+                {% else %}
+                    <img src="{% static 'core/images/profile-photo.jpg' %}" alt="Guest" class="p__image">
+                    <div class="p__user">
+                        <span class="p__username">Guest</span>
+                        <div class="p__action">
+                            <a href="{% url 'login' %}">login</a>
+                            <a href="{% url 'signup' %}">signup</a>
+                        </div>
+                    </div>
+                {% endif %}
             </div>
         </header>
+        {% if messages %}
+        <div class="messages-container">
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
     </div>
     <main class="main">
         {% block content %}

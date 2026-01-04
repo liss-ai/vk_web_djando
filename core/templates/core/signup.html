@@ -8,36 +8,86 @@
 {% block content %}
 <section class="registration">
     <h2 class="title">Registration</h2>
-    <form class="r__form">
-        <div class="error-message">This email address already registred!</div>
+    
+    <form class="r__form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Общие ошибки формы -->
+        {% if form.non_field_errors %}
+        <div class="error-message">
+            {% for error in form.non_field_errors %}
+                {{ error }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Поле логина -->
         <div class="r__form__group">
-            <label for="login">Login</label>
-            <input type="text" name="login" placeholder="Input login...">
+            <label for="{{ form.username.id_for_label }}">Login</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+            <div class="error-message">{{ form.username.errors }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле email -->
         <div class="r__form__group">
-            <label for="email">Email</label>
-            <input type="text" name="email" placeholder="Input email...">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+            <div class="error-message">{{ form.email.errors }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле имени -->
         <div class="r__form__group">
-            <label for="name">NickName</label>
-            <input type="text" name="name" placeholder="Input name...">
+            <label for="{{ form.first_name.id_for_label }}">First Name</label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}
+            <div class="error-message">{{ form.first_name.errors }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле фамилии -->
         <div class="r__form__group">
-            <label for="password">Password</label>
-            <input type="text" name="password" placeholder="Input password...">
+            <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}
+            <div class="error-message">{{ form.last_name.errors }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле пароля -->
         <div class="r__form__group">
-            <label for="password_2">Repeat password</label>
-            <input type="text" name="password_2" placeholder="Repeat password...">
+            <label for="{{ form.password1.id_for_label }}">Password</label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+            <div class="error-message">{{ form.password1.errors }}</div>
+            {% endif %}
+            {% if form.password1.help_text %}
+            <div class="help-text">{{ form.password1.help_text }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле подтверждения пароля -->
+        <div class="r__form__group">
+            <label for="{{ form.password2.id_for_label }}">Repeat password</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+            <div class="error-message">{{ form.password2.errors }}</div>
+            {% endif %}
+            {% if form.password2.help_text %}
+            <div class="help-text">{{ form.password2.help_text }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Поле аватара -->
         <div class="r__form__photo">
-            <label for="avatar" class="avatar__label">Upload avatar</label>
-            <input type="file" id="avatar" name="avatar" accept="image/*" class="avatar__input">
+            <label for="{{ form.avatar.id_for_label }}" class="avatar__label">Upload avatar</label>
+            {{ form.avatar }}
+            {% if form.avatar.errors %}
+            <div class="error-message">{{ form.avatar.errors }}</div>
+            {% endif %}
         </div>                
 
         <button type="submit">Register!</button>
