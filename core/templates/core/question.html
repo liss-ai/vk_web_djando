@@ -50,6 +50,21 @@
         </div>
         {% endfor %}
     </div>
+    {% if user.is_authenticated %}
+    <div class="answer-form">
+        <h3>Your Answer</h3>
+        <form method="post" action="{% url 'question' question_id=question.id %}">
+            {% csrf_token %}
+            <textarea name="content" rows="6" placeholder="Enter your answer here..." 
+                    class="answer-textarea" minlength="10" required></textarea>
+            <button type="submit" class="submit-answer-btn">Post Your Answer</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="login-prompt">
+        <p>Please <a href="{% url 'login' %}?next={% url 'question' question_id=question.id %}">login</a> to answer this question.</p>
+    </div>
+    {% endif %}
     
     {% if show_pagination %}
     <div class="q__pagination">
