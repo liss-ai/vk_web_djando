@@ -11,7 +11,30 @@
         <div class="q__content">
             <div class="q__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="q__image">
-                <input type="number" value="{{ question.votes }}">
+                <div class="vote-controls" data-question-id="{{ question.id }}">
+                    <!-- Кнопка голосования вверх -->
+                    <button class="vote-btn upvote {% if question_user_vote == 'up' %}active{% endif %}"
+                            data-vote-type="up"
+                            data-question-id="{{ question.id }}"
+                            {% if not user.is_authenticated or user == question.author %}disabled{% endif %}
+                            title="{% if user.is_authenticated and user == question.author %}You can't vote for your own question{% elif not user.is_authenticated %}Login to vote{% else %}Upvote{% endif %}">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                    
+                    <!-- Счетчик голосов -->
+                    <div class="vote-count" id="question-votes-count-{{ question.id }}">
+                        {{ question.votes }}
+                    </div>
+                    
+                    <!-- Кнопка голосования вниз -->
+                    <button class="vote-btn downvote {% if question_user_vote == 'down' %}active{% endif %}"
+                            data-vote-type="down"
+                            data-question-id="{{ question.id }}"
+                            {% if not user.is_authenticated or user == question.author %}disabled{% endif %}
+                            title="{% if user.is_authenticated and user == question.author %}You can't vote for your own question{% elif not user.is_authenticated %}Login to vote{% else %}Downvote{% endif %}">
+                        <i class="bi bi-arrow-down"></i>
+                    </button>
+                </div>
             </div>
             <div class="q__main">
                 <h3 class="q__header">{{ question.title }}</h3>
@@ -31,16 +54,52 @@
     </div>
     <div class="a__listing">
         {% for answer in objects %}
-        <div class="a__content">
+        <div class="a__content {% if answer.is_correct %}correct-answer{% endif %}" data-answer-id="{{ answer.id }}">
             <div class="a__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="a__image">
-                <input type="number" value="{{ answer.votes }}">
+                <div class="answer-vote-controls" data-answer-id="{{ answer.id }}">
+                    <!-- Кнопка голосования вверх -->
+                    <button class="answer-vote-btn answer-upvote {% if answer.user_vote == 'up' %}active{% endif %}"
+                            data-vote-type="up"
+                            data-answer-id="{{ answer.id }}"
+                            {% if not user.is_authenticated or user == answer.author %}disabled{% endif %}
+                            title="{% if user.is_authenticated and user == answer.author %}You can't vote for your own answer{% elif not user.is_authenticated %}Login to vote{% else %}Upvote{% endif %}">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                    
+                    <!-- Счетчик голосов -->
+                    <div class="answer-vote-count" id="answer-votes-count-{{ answer.id }}">
+                        {{ answer.votes }}
+                    </div>
+                    
+                    <!-- Кнопка голосования вниз -->
+                    <button class="answer-vote-btn answer-downvote {% if answer.user_vote == 'down' %}active{% endif %}"
+                            data-vote-type="down"
+                            data-answer-id="{{ answer.id }}"
+                            {% if not user.is_authenticated or user == answer.author %}disabled{% endif %}
+                            title="{% if user.is_authenticated and user == answer.author %}You can't vote for your own answer{% elif not user.is_authenticated %}Login to vote{% else %}Downvote{% endif %}">
+                        <i class="bi bi-arrow-down"></i>
+                    </button>
+                </div>
+                
+                <!-- Кнопка отметки правильного ответа (только для автора вопроса) -->
+                {% if user_is_author and not user == answer.author %}
+                <button class="mark-correct-btn {% if answer.is_correct %}active{% endif %}"
+                        data-answer-id="{{ answer.id }}"
+                        data-question-id="{{ question.id }}">
+                    {% if answer.is_correct %}✓ Correct{% else %}Mark as correct{% endif %}
+                </button>
+                {% endif %}
             </div>
             <div class="a__main">
                 <p class="a__description">{{ answer.content }}</p>
-                <div class="a__check">
-                    <label>Correct</label>
-                    <input type="checkbox" {% if answer.is_correct %}checked{% endif %}>
+                {% if answer.is_correct %}
+                <div class="correct-badge">
+                    <span class="badge-correct">✓ Correct Answer</span>
+                </div>
+                {% endif %}
+                <div class="a__author">
+                    <small>Answered by {{ answer.author.username }} on {{ answer.created_at|date:"M d, Y H:i" }}</small>
                 </div>
             </div>
         </div>
@@ -55,8 +114,13 @@
         <h3>Your Answer</h3>
         <form method="post" action="{% url 'question' question_id=question.id %}">
             {% csrf_token %}
-            <textarea name="content" rows="6" placeholder="Enter your answer here..." 
-                    class="answer-textarea" minlength="10" required></textarea>
+            <textarea name="content" 
+                    class="answer-textarea" 
+                    placeholder="Enter your answer here..."
+                    {% if answer_form.content.value %}value="{{ answer_form.content.value }}"{% endif %}></textarea>
+            {% if answer_form.content.errors %}
+                <div class="error-message">{{ answer_form.content.errors }}</div>
+            {% endif %}
             <button type="submit" class="submit-answer-btn">Post Your Answer</button>
         </form>
     </div>

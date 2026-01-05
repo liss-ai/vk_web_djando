@@ -30,7 +30,28 @@
         <div class="q__content">
             <div class="q__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="q__image">
-                <input type="number" value="{{ question.votes }}">
+                <div class="vote-controls" data-question-id="{{ question.id }}">
+                    
+                    <button class="vote-btn upvote {% if question.get_user_vote_status.user_vote == 'up' %}active{% endif %}"
+                            data-vote-type="up"
+                            data-question-id="{{ question.id }}"
+                            {% if not user.is_authenticated or user == question.author %}disabled{% endif %}
+                            title="{% if user.is_authenticated and user == question.author %}You can't vote for your own question{% elif not user.is_authenticated %}Login to vote{% else %}Upvote{% endif %}">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                    
+                    <div class="vote-count" id="votes-count-{{ question.id }}">
+                        {{ question.votes }}
+                    </div>
+                    
+                    <button class="vote-btn downvote {% if question.get_user_vote_status.user_vote == 'down' %}active{% endif %}"
+                            data-vote-type="down"
+                            data-question-id="{{ question.id }}"
+                            {% if not user.is_authenticated or user == question.author %}disabled{% endif %}
+                            title="{% if user.is_authenticated and user == question.author %}You can't vote for your own question{% elif not user.is_authenticated %}Login to vote{% else %}Downvote{% endif %}">
+                        <i class="bi bi-arrow-down"></i>
+                    </button>
+                </div>
             </div>
             <div class="q__main">
                 <h3 class="q__header"><a href="{% url 'question' question_id=question.id %}">{{ question.title }}</a></h3>

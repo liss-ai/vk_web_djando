@@ -219,6 +219,34 @@ class Question(models.Model):
         except QuestionVote.MultipleObjectsReturned:
             return None
     
+    def get_user_vote_status(self, user):
+        """Получить статус голоса пользователя для этого вопроса"""
+        if not user.is_authenticated:
+            return None
+            
+        try:
+            vote = self.q_votes.get(user=user, is_active=True)  # Исправлено: q_votes вместо a_votes
+            return 'down' if vote.is_negative else 'up'
+        except QuestionVote.DoesNotExist:
+            return None
+
+    def get_vote_data(self, user=None):
+        """Получить данные о голосах для AJAX"""
+        data = {
+            'total_votes': self.votes,
+            'upvotes': self.upvotes_count,
+            'downvotes': self.downvotes_count,
+        }
+        
+        if user and user.is_authenticated:
+            user_vote = self.get_user_vote_status(user)
+            data.update({
+                'user_vote': user_vote,
+                'has_voted': user_vote is not None
+            })
+        
+        return data
+
     @classmethod
     def get_question_by_id(cls, question_id):
         try:
@@ -396,7 +424,35 @@ class Answer(models.Model):
     def unmark_as_correct(self):
         self.is_correct = False
         self.save()
-    
+
+    def get_user_vote_status(self, user):
+        """Получить статус голоса пользователя для этого ответа"""
+        if not user.is_authenticated:
+            return None
+            
+        try:
+            vote = self.a_votes.get(user=user, is_active=True)
+            return 'down' if vote.is_negative else 'up'
+        except AnswerVote.DoesNotExist:
+            return None
+
+    def get_vote_data(self, user=None):
+        """Получить данные о голосах для AJAX"""
+        data = {
+            'total_votes': self.votes,
+            'upvotes': self.upvotes_count,
+            'downvotes': self.downvotes_count,
+        }
+        
+        if user and user.is_authenticated:
+            user_vote = self.get_user_vote_status(user)
+            data.update({
+                'user_vote': user_vote,
+                'has_voted': user_vote is not None
+            })
+        
+        return data
+
     @classmethod
     def get_answers_for_question(cls, question_id):
         """Получить ответы для вопроса с сортировкой"""
