@@ -69,6 +69,7 @@ def paginate(objects_list, request, per_page=10):
         'show_pagination': total_pages > 1,  
     }
 
+from core.caches import TagCache, BestUsersCache
 
 class BaseView:
     
@@ -76,10 +77,10 @@ class BaseView:
     ANSWERS_PER_PAGE = 3
     
     def get_popular_tags(self):
-        return Tag.get_popular_tags()
+        return TagCache.get_popular_tags()
         
     def get_best_members(self):
-        return UserProfile.get_best_members()
+        return BestUsersCache.get_best_users()
     
     def get_base_context(self, context):
         context['popular_tags'] = self.get_popular_tags()
@@ -161,7 +162,11 @@ class QuestionView(BaseView, TemplateView):
         )
         
         if form.is_valid():
-            form.save()
+            answer = form.save()
+            
+            from centrifuge.question_channel import notify_new_answer
+            notify_new_answer(answer)
+            
             messages.success(request, 'Your answer has been posted!')
             return redirect('question', question_id=question_id)
         
@@ -169,7 +174,6 @@ class QuestionView(BaseView, TemplateView):
         context['answer_form'] = form
         messages.error(request, 'Please correct the errors below')
         return render(request, self.template_name, context)
-
 
 class TagView(BaseView, TemplateView):  
     http_method_names = ['get',]

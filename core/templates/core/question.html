@@ -58,7 +58,6 @@
             <div class="a__aside">
                 <img src="{% static 'core/images/profile-photo.jpg' %}" alt="pic" class="a__image">
                 <div class="answer-vote-controls" data-answer-id="{{ answer.id }}">
-                    <!-- Кнопка голосования вверх -->
                     <button class="answer-vote-btn answer-upvote {% if answer.user_vote == 'up' %}active{% endif %}"
                             data-vote-type="up"
                             data-answer-id="{{ answer.id }}"
@@ -67,12 +66,10 @@
                         <i class="bi bi-arrow-up"></i>
                     </button>
                     
-                    <!-- Счетчик голосов -->
                     <div class="answer-vote-count" id="answer-votes-count-{{ answer.id }}">
                         {{ answer.votes }}
                     </div>
                     
-                    <!-- Кнопка голосования вниз -->
                     <button class="answer-vote-btn answer-downvote {% if answer.user_vote == 'down' %}active{% endif %}"
                             data-vote-type="down"
                             data-answer-id="{{ answer.id }}"
@@ -148,4 +145,24 @@
     </div>
     {% endif %}
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/centrifuge@5.0.0/dist/centrifuge.js"></script>
+<script src="{% static 'core/js/centrifuge.js' %}"></script>
+<script>
+$(document).ready(function() {
+    // Передаем данные из Django в JavaScript
+    var questionData = {
+        id: {{ question.id }},
+        tokenUrl: '{% url "centrifuge_token" %}',
+        staticAvatarUrl: '{% static "core/images/profile-photo.jpg" %}'
+    };
+    
+    console.log('Question data:', questionData);
+    
+    // Инициализируем Centrifuge с данными
+    initQuestionCentrifuge(questionData);
+});
+</script>
 {% endblock %}
