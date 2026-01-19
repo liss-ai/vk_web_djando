@@ -1,0 +1,346 @@
+/* settings.css */
+.settings {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.title {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.8em;
+}
+
+.s__form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid #e1e8ed;
+}
+
+/* Fieldset Styles */
+.fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fieldset legend {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #ecf0f1;
+    width: 100%;
+}
+
+.fieldset-description {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    font-style: italic;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #3498db;
+}
+
+/* Form Groups */
+.s__form__group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.s__form__group label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95em;
+}
+
+.s__form__group input[type="text"],
+.s__form__group input[type="email"],
+.s__form__group input[type="password"],
+.s__form__group textarea {
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.s__form__group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.s__form__group input[type="text"]:focus,
+.s__form__group input[type="email"]:focus,
+.s__form__group input[type="password"]:focus,
+.s__form__group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* File Input Styling */
+.s__form__group input[type="file"] {
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.s__form__group input[type="file"]:hover {
+    border-color: #3498db;
+}
+
+/* Avatar Preview */
+.current-avatar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.current-avatar p {
+    margin: 0;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95em;
+}
+
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.submit-btn {
+    padding: 12px 32px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #c6405d 0%, #a8324d 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    box-shadow: 0 2px 6px rgba(198, 64, 93, 0.3);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(198, 64, 93, 0.4);
+    background: linear-gradient(135deg, #a8324d 0%, #8c2a41 100%);
+}
+
+.cancel-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    background: transparent;
+    color: #7f8c8d;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-left: 12px;
+    text-align: center;
+}
+
+.cancel-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #3498db;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Error and Help Text Styling */
+.error-message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 4px;
+    padding: 8px 12px;
+    background-color: rgba(231, 76, 60, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid #e74c3c;
+}
+
+.help-text {
+    color: #7f8c8d;
+    font-size: 13px;
+    margin-top: 4px;
+    font-style: italic;
+    padding-left: 4px;
+}
+
+/* Success Messages */
+.success-message {
+    color: #27ae60;
+    font-size: 14px;
+    margin-top: 4px;
+    padding: 8px 12px;
+    background-color: rgba(39, 174, 96, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid #27ae60;
+}
+
+/* Form Sections Spacing */
+.fieldset:not(:last-child) {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+/* Password Change Section Special Styling */
+.fieldset:nth-child(2) {
+    margin-top: 8px;
+}
+
+.fieldset:nth-child(2) legend {
+    color: #8e44ad;
+}
+
+.fieldset:nth-child(2) .fieldset-description {
+    border-left-color: #8e44ad;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .settings {
+        width: 100%;
+    }
+    
+    .s__form {
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .submit-btn,
+    .cancel-btn {
+        width: 100%;
+        margin-left: 0;
+        text-align: center;
+    }
+    
+    .current-avatar {
+        align-items: center;
+    }
+}
+
+/* Loading State */
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 2px 6px rgba(198, 64, 93, 0.3) !important;
+}
+
+/* Animation for form updates */
+@keyframes highlightUpdate {
+    0% { background-color: rgba(52, 152, 219, 0.1); }
+    100% { background-color: transparent; }
+}
+
+.fieldset-updated {
+    animation: highlightUpdate 1.5s ease-out;
+}
+
+/* Custom focus for checkboxes */
+.s__form__group input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.s__form__group input[type="checkbox"]:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* Password strength indicator */
+.password-strength {
+    height: 4px;
+    background-color: #ecf0f1;
+    border-radius: 2px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.password-strength-meter {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.password-strength-meter.weak {
+    width: 33%;
+    background-color: #e74c3c;
+}
+
+.password-strength-meter.medium {
+    width: 66%;
+    background-color: #f39c12;
+}
+
+.password-strength-meter.strong {
+    width: 100%;
+    background-color: #27ae60;
+}
+
+/* Дополнительные стили для настроек */
+.s__form__group input[type="password"]#id_current_password {
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.s__form__group input[type="password"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* Стили для чекбокса в question.html */
+.a__check input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+    accent-color: #3498db;
+}
+
+.a__check input[type="checkbox"]:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}

@@ -8,25 +8,57 @@
 {% block content %}
 <section class="question">
     <h2 class="title">New Question</h2>
-    <form class="q__form">
+    
+    <form class="q__form" method="post">
+        {% csrf_token %}
+        
+        <!-- Общие ошибки формы -->
+        {% if form.non_field_errors %}
+        <div class="error-message">
+            {% for error in form.non_field_errors %}
+                {{ error }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Поле заголовка -->
         <div class="q__form__group">
-            <label for="title">Title</label>
-            <input type="text" name="title" placeholder="Input title...">
-            <div class="error-message">Title is required</div>
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+            <div class="error-message">{{ form.title.errors }}</div>
+            {% endif %}
+            {% if form.title.help_text %}
+            <div class="help-text">{{ form.title.help_text }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле текста вопроса -->
         <div class="q__form__group">
-            <label for="text">Text</label>
-            <textarea id="text" name="text" rows="6"
-                placeholder="Describe your question in detail..."></textarea>
+            <label for="{{ form.content.id_for_label }}">{{ form.content.label }}</label>
+            {{ form.content }}
+            {% if form.content.errors %}
+            <div class="error-message">{{ form.content.errors }}</div>
+            {% endif %}
+            {% if form.content.help_text %}
+            <div class="help-text">{{ form.content.help_text }}</div>
+            {% endif %}
         </div>
 
+        <!-- Поле тегов -->
         <div class="q__form__group">
-            <label for="tags">Tags</label>
-            <input type="text" name="tags">
+            <label for="{{ form.tags_input.id_for_label }}">{{ form.tags_input.label }}</label>
+            {{ form.tags_input }}
+            {% if form.tags_input.errors %}
+            <div class="error-message">{{ form.tags_input.errors }}</div>
+            {% endif %}
+            {% if form.tags_input.help_text %}
+            <div class="help-text">{{ form.tags_input.help_text }}</div>
+            {% endif %}
         </div>
 
         <button type="submit">ASK!</button>
     </form>
 </section>
 {% endblock %}
+

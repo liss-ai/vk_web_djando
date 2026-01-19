@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="settings">
+    <h2 class="title">Profile Settings</h2>
+    
+    <form class="s__form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Общие ошибки формы -->
+        {% if form.non_field_errors %}
+        <div class="error-message">
+            {% for error in form.non_field_errors %}
+                {{ error }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Личная информация -->
+        <fieldset class="fieldset">
+            <legend>Personal Information</legend>
+            
+            <!-- Поле имени -->
+            <div class="s__form__group">
+                <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                {{ form.first_name }}
+                {% if form.first_name.errors %}
+                <div class="error-message">{{ form.first_name.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Поле фамилии -->
+            <div class="s__form__group">
+                <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                {{ form.last_name }}
+                {% if form.last_name.errors %}
+                <div class="error-message">{{ form.last_name.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Поле email -->
+            <div class="s__form__group">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <div class="error-message">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Поле аватара -->
+            <div class="s__form__group">
+                <label for="{{ form.avatar.id_for_label }}">Avatar</label>
+                {% if user.avatar %}
+                    <div class="current-avatar">
+                        <p>Current avatar:</p>
+                        <img src="{{ user.avatar.url }}" alt="Current avatar" class="avatar-preview">
+                    </div>
+                {% endif %}
+                {{ form.avatar }}
+                {% if form.avatar.errors %}
+                <div class="error-message">{{ form.avatar.errors }}</div>
+                {% endif %}
+            </div>
+        </fieldset>
+        
+        <!-- Смена пароля -->
+        <fieldset class="fieldset">
+            <legend>Change Password</legend>
+            <p class="fieldset-description">Leave blank if you don't want to change password</p>
+            
+            <!-- Текущий пароль -->
+            <div class="s__form__group">
+                <label for="{{ form.current_password.id_for_label }}">Current Password</label>
+                {{ form.current_password }}
+                {% if form.current_password.errors %}
+                <div class="error-message">{{ form.current_password.errors }}</div>
+                {% endif %}
+                {% if form.current_password.help_text %}
+                <div class="help-text">{{ form.current_password.help_text }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Новый пароль -->
+            <div class="s__form__group">
+                <label for="{{ form.new_password1.id_for_label }}">New Password</label>
+                {{ form.new_password1 }}
+                {% if form.new_password1.errors %}
+                <div class="error-message">{{ form.new_password1.errors }}</div>
+                {% endif %}
+                {% if form.new_password1.help_text %}
+                <div class="help-text">{{ form.new_password1.help_text }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Подтверждение нового пароля -->
+            <div class="s__form__group">
+                <label for="{{ form.new_password2.id_for_label }}">Confirm New Password</label>
+                {{ form.new_password2 }}
+                {% if form.new_password2.errors %}
+                <div class="error-message">{{ form.new_password2.errors }}</div>
+                {% endif %}
+            </div>
+        </fieldset>
+        
+        <button type="submit" class="submit-btn">Save Changes</button>
+        <a href="{% url 'index' %}" class="cancel-btn">Cancel</a>
+    </form>
+</section>
+{% endblock %}

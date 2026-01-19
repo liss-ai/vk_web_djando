@@ -26,9 +26,13 @@ config.read(os.path.join(BASE_DIR, 'conf', 'local.conf'))
 SECRET_KEY = config.get('project', 'SECRET_KEY', fallback='<UNFILLED>')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'askpupkin.local',  
+]
 
 
 # Application definition
@@ -41,6 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'core',
+    'centrifuge',
 ]
 
 
@@ -122,14 +127,50 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'static'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": config.get('redis', 'LOCATION', fallback='redis://localhost:6379/1'),
+        'TIMEOUT': config.getint('redis', 'LIFETIME', fallback=9660),
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        },
+        "KEY_PREFIX": config.get('redis', 'PREFIX', fallback='askpupkin') # Optional: add a prefix to all cache keys
+    }
+}
+
+# Centrifugo
+CENTRIFUGE_HOST = config.get('centrifuge', 'HOST', fallback='http://localhost:8035')
+CENTRIFUGE_URL = config.get('centrifuge', 'URL', fallback='/centrifuge')
+CENTRIFUGE_API_KEY = config.get('centrifuge', 'API_KEY', fallback='RtYz5GoqVqJ5')
+CENTRIFUGE_SECRET = config.get('centrifuge', 'SECRET', fallback='')
+CENTRIFUGE_TOKEN_EXPIRE = config.getint('centrifuge', 'TOKEN_EXPIRE', fallback=120 * 60)
+CENTRIFUGE_TIMEOUT = config.getint('centrifuge', 'TIMEOUT', fallback=1)
+CENTRIFUGE_ENABLED = config.getboolean('centrifuge', 'ENABLED', fallback=False)
+
+# Database configuration
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config.get('database', 'DB_NAME', fallback='askpupkin'),
+        'USER': config.get('database', 'DB_USER', fallback='postgres'),
+        'PASSWORD': config.get('database', 'DB_PASSWORD', fallback=''),
+        'HOST': config.get('database', 'DB_HOST', fallback='localhost'),
+        'PORT': config.get('database', 'DB_PORT', fallback='5432'),
+    }
+}
